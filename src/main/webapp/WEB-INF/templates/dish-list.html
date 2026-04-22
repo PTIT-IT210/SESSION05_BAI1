@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Dish List</h1>
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Available</th>
+    </tr>
+    <tr th:each="dish : ${dishes}">
+        <td th:text="${dish.name}">Dish Name</td>
+        <td th:text="${dish.price}">Dish Price</td>
+        <td th:classappend="${dish.isAvailable} ? 'available' : 'unavailable'"
+            th:text="${dish.isAvailable} ? 'Còn hàng' : 'Hết hàng'"></td>
+    </tr>
+</table>
+</body>
+</html>
